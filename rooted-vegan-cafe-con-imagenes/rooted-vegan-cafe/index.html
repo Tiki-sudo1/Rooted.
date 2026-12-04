@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rooted Vegan Café</title>
+<meta name="description" content="Rooted is a 100% vegan café in Panama City. Order online for pickup or delivery, or reserve a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#menu">Skip to menu</a>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Rooted Vegan Café, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27C5 14 13 5 27 5c0 13-8 22-20 22z" fill="currentColor"/><path d="M5 27C11 19 16 14 22 10" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">Rooted</span>
+      <small>Vegan Café</small>
+    </a>
+    <nav id="nav" class="nav" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="bar-actions">
+      <button class="btn btn-accent btn-sm cart-btn" id="cartBtn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.4a2 2 0 0 0 1.9-1.4L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span>Cart</span>
+        <span class="count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status-chip"><span class="dot" id="openDot"></span><span id="openStatus">Checking opening hours…</span></p>
+        <h1>Plant-based food, grown close to home.</h1>
+        <p class="lead">Rooted is a 100% vegan café in Panama City. We cook with produce from Chiriquí and Azuero, roast Boquete coffee, and serve breakfast, bowls, and desserts all day.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#menu">Order online</a>
+          <a class="btn btn-ghost" href="#reserve">Reserve a table</a>
+        </div>
+        <ul class="facts">
+          <li>Prices in US dollars (USD)</li>
+          <li>Pickup ready in 15–20 min</li>
+          <li>Delivery in Obarrio &amp; nearby</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 480" role="img" focusable="false">
+          <circle cx="240" cy="240" r="228" fill="var(--hero-disc)"/>
+          <!-- floating leaves -->
+          <path d="M60 120c30-50 80-60 110-50-8 38-50 74-110 50z" fill="#2D6A3E"/>
+          <path d="M60 120c25-14 55-30 95-45" fill="none" stroke="#B7D957" stroke-width="3" stroke-linecap="round"/>
+          <path d="M430 380c-40 30-90 30-115 10 22-32 70-50 115-10z" fill="#7DB653"/>
+          <path d="M430 380c-30-4-70 0-105 12" fill="none" stroke="#2D6A3E" stroke-width="3" stroke-linecap="round"/>
+          <!-- bowl seen from above -->
+          <circle cx="240" cy="246" r="176" fill="#00000022"/>
+          <circle cx="240" cy="240" r="176" fill="#FFFFFF"/>
+          <circle cx="240" cy="240" r="150" fill="#F1EEE3"/>
+          <!-- quinoa -->
+          <path d="M240 240L240 100A140 140 0 0 1 361 170z" fill="#E9D6A6"/>
+          <g fill="#CDB57A"><circle cx="272" cy="130" r="3"/><circle cx="300" cy="146" r="3"/><circle cx="326" cy="166" r="3"/><circle cx="286" cy="162" r="3"/><circle cx="314" cy="186" r="3"/><circle cx="258" cy="148" r="3"/><circle cx="296" cy="124" r="3"/></g>
+          <!-- beet -->
+          <g fill="#8E2A52"><circle cx="338" cy="236" r="26"/><circle cx="318" cy="284" r="24"/></g>
+          <g fill="none" stroke="#C25882" stroke-width="3"><circle cx="338" cy="236" r="14"/><circle cx="318" cy="284" r="13"/></g>
+          <!-- avocado -->
+          <ellipse cx="250" cy="330" rx="34" ry="46" transform="rotate(-24 250 330)" fill="#7DB653"/>
+          <ellipse cx="250" cy="330" rx="26" ry="38" transform="rotate(-24 250 330)" fill="#DDE9A6"/>
+          <circle cx="246" cy="336" r="12" fill="#7A4B2A"/>
+          <!-- kale -->
+          <path d="M146 290c-6-40 12-70 44-82 8 36-6 74-44 82z" fill="#2D6A3E"/>
+          <path d="M156 280c10-24 20-44 34-64" fill="none" stroke="#7DB653" stroke-width="3" stroke-linecap="round"/>
+          <path d="M120 232c-4-30 10-52 36-60 6 28-4 56-36 60z" fill="#3E8450"/>
+          <!-- chickpeas -->
+          <g fill="#E3B25C"><circle cx="170" cy="160" r="9"/><circle cx="196" cy="140" r="9"/><circle cx="150" cy="190" r="9"/><circle cx="188" cy="176" r="9"/><circle cx="212" cy="160" r="9"/><circle cx="176" cy="210" r="9"/></g>
+          <!-- cherry tomatoes -->
+          <g fill="#E0452F"><circle cx="212" cy="262" r="14"/><circle cx="196" cy="296" r="13"/><circle cx="300" cy="330" r="13"/></g>
+          <!-- tahini -->
+          <path d="M150 262C190 244 220 270 262 250S330 212 346 192" fill="none" stroke="#F7EBCB" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-band" aria-label="What makes Rooted different">
+    <div class="wrap values">
+      <div class="value">
+        <h2 class="h3">Local produce</h2>
+        <p>Plantain, yuca, ñame, and greens from Panamanian farms, picked up weekly.</p>
+      </div>
+      <div class="value">
+        <h2 class="h3">Boquete coffee</h2>
+        <p>Beans from the Chiriquí highlands, served with oat or coconut milk at no extra charge.</p>
+      </div>
+      <div class="value">
+        <h2 class="h3">Compostable packaging</h2>
+        <p>Every takeaway box, cup, and utensil is plant-based and compostable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Menu</h2>
+        <p>Everything is vegan. Prices are in US dollars (USD) and do not include the 7% ITBMS sales tax, which is added at checkout.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="chips" id="catChips" role="group" aria-label="Filter menu by category"></div>
+        <div class="menu-filters">
+          <label class="check" for="gfOnly"><input type="checkbox" id="gfOnly"> Gluten-free only</label>
+          <div class="search">
+            <label class="sr-only" for="menuSearch">Search the menu</label>
+            <input type="search" id="menuSearch" placeholder="Search dishes and drinks" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div id="menuList" aria-live="polite"></div>
+      <p class="empty" id="menuEmpty" hidden>No dishes match your search. Try another word or clear the filters.</p>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="section alt" id="order">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Order online</h2>
+        <p>Order for pickup at the counter or get it delivered to your door.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Pick your dishes</h3><p>Add items from the menu to your cart. Change quantities any time.</p></li>
+        <li><h3>Choose pickup or delivery</h3><p>Pickup is free. Delivery costs $2.50 with a $10.00 minimum order.</p></li>
+        <li><h3>Confirm your order</h3><p>Enter your name and phone number and we start cooking. Pay at the counter or on delivery.</p></li>
+      </ol>
+      <div class="zones">
+        <div>
+          <h3>Delivery areas</h3>
+          <p>Obarrio, Bella Vista, El Cangrejo, Marbella, San Francisco, and Calle 50.</p>
+        </div>
+        <div>
+          <h3>Typical times</h3>
+          <p>Pickup in 15–20 minutes. Delivery in 35–45 minutes depending on traffic.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-open-cart>View my cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="section" id="reserve">
+    <div class="wrap split">
+      <div class="reserve-copy">
+        <h2>Reserve a table</h2>
+        <p class="lead">Planning brunch with friends or a team lunch? Book a table and we will hold it for 15 minutes past your time.</p>
+        <ul class="plain-list">
+          <li>Tables for 1 to 10 guests</li>
+          <li>Last seating is one hour before closing</li>
+          <li>For groups of 11 or more, please call us</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <form id="reserveForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="rName">Full name</label>
+              <input id="rName" name="name" type="text" autocomplete="name" required>
+              <p class="err" id="rNameErr"></p>
+            </div>
+            <div class="field">
+              <label for="rPhone">Phone number</label>
+              <input id="rPhone" name="phone" type="tel" autocomplete="tel" placeholder="+507 6000-0000" required>
+              <p class="err" id="rPhoneErr"></p>
+            </div>
+            <div class="field">
+              <label for="rDate">Date</label>
+              <input id="rDate" name="date" type="date" required>
+              <p class="err" id="rDateErr"></p>
+            </div>
+            <div class="field">
+              <label for="rTime">Time</label>
+              <select id="rTime" name="time" required></select>
+              <p class="err" id="rTimeErr"></p>
+            </div>
+            <div class="field">
+              <label for="rGuests">Guests</label>
+              <select id="rGuests" name="guests"></select>
+            </div>
+            <div class="field">
+              <label for="rEmail">Email <span class="optional">(optional)</span></label>
+              <input id="rEmail" name="email" type="email" autocomplete="email">
+              <p class="err" id="rEmailErr"></p>
+            </div>
+            <div class="field full">
+              <label for="rNotes">Special requests <span class="optional">(optional)</span></label>
+              <textarea id="rNotes" name="notes" rows="3" placeholder="Allergies, high chair, birthday, window seat…"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Request reservation</button>
+        </form>
+        <div class="confirm" id="reserveDone" hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section alt" id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Visit us</h2>
+        <p>Come for a coffee at the counter or settle in with a laptop. Wi-Fi is free.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="panel">
+          <h3>Opening hours</h3>
+          <div class="table-wrap">
+            <table class="hours">
+              <caption class="sr-only">Opening hours by day</caption>
+              <tbody id="hoursBody"></tbody>
+            </table>
+          </div>
+          <p class="note">Hours shown in Panama time (UTC−5).</p>
+        </div>
+        <div class="panel">
+          <h3>Find us</h3>
+          <address>
+            Calle 53 Este, Obarrio<br>
+            Panama City, Panama
+          </address>
+          <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Obarrio+Panama+City+Panama" target="_blank" rel="noopener">Open in Google Maps</a></p>
+          <h3 class="mt">Contact</h3>
+          <dl class="contact">
+            <div><dt>Phone</dt><dd>+507 300-0000</dd></div>
+            <div><dt>WhatsApp</dt><dd>+507 6000-0000</dd></div>
+            <div><dt>Email</dt><dd>hello@rootedvegancafe.com</dd></div>
+          </dl>
+        </div>
+        <div class="panel good-to-know">
+          <h3>Good to know</h3>
+          <ul class="plain-list">
+            <li>Step-free entrance and an accessible restroom</li>
+            <li>Bike racks outside and paid parking on Calle 53</li>
+            <li>Oat, coconut, and almond milk available</li>
+            <li>Dogs welcome on the terrace</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p><strong>Rooted Vegan Café</strong> · Calle 53 Este, Obarrio, Panama City</p>
+    <p class="note">This website is a concept design for a class project. The address, phone numbers, and email are sample details, and orders or reservations are not sent anywhere.</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle" class="h3">Your cart</h2>
+    <button class="icon-btn" type="button" id="drawerClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="drawer-head">
+      <h2 id="checkoutTitle" class="h3">Checkout</h2>
+      <button class="icon-btn" type="button" id="checkoutClose" aria-label="Close checkout">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
